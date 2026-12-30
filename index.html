@@ -81,15 +81,7 @@
           <p id="loginError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
           <button type="submit" class="w-full py-2.5 text-sm font-semibold text-white bg-brand-700 rounded-xl hover:bg-brand-800 shadow-sm transition">Masuk ke Aplikasi</button>
 
-          <div class="pt-3 border-t border-slate-100">
-            <p class="text-[11px] font-medium text-slate-500 text-center mb-2">Atau masuk cepat dengan akun simulasi:</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button type="button" data-demo-login="admin@rt004.id" class="px-2 py-2 rounded-lg text-[11px] font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">Admin</button>
-              <button type="button" data-demo-login="ketua@rt004.id" class="px-2 py-2 rounded-lg text-[11px] font-semibold bg-brand-50 text-brand-800 border border-brand-200 hover:bg-brand-100 transition">Ketua RT</button>
-              <button type="button" data-demo-login="bendahara@rt004.id" class="px-2 py-2 rounded-lg text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 transition">Bendahara</button>
-              <button type="button" data-demo-login="warga@rt004.id" class="px-2 py-2 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">Warga</button>
-            </div>
-          </div>
+
         </form>
 
         <!-- Form Register -->
@@ -2460,20 +2452,6 @@
       saveSession(activeUser);
       applyAuthUI();
       showToast('Selamat datang, ' + found.nama);
-    });
-
-    // Quick Demo login buttons
-    document.querySelectorAll('[data-demo-login]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const email = btn.dataset.demoLogin;
-        const found = usersDb.find(u => u.email === email);
-        if (found) {
-          activeUser = { id: found.id, nama: found.nama, email: found.email, hp: found.hp, role: found.role };
-          saveSession(activeUser);
-          applyAuthUI();
-          showToast('Masuk sebagai ' + found.nama);
-        }
-      });
     });
 
     // Register submit
