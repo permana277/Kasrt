@@ -80,8 +80,15 @@
           </div>
           <p id="loginError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
           <button type="submit" class="w-full py-2.5 text-sm font-semibold text-white bg-brand-700 rounded-xl hover:bg-brand-800 shadow-sm transition">Masuk ke Aplikasi</button>
-
-
+          <div class="relative flex py-1 items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="flex-shrink mx-3 text-[11px] text-slate-400">atau</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+          <button type="button" id="btnGoogleLogin" class="w-full py-2.5 px-4 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 shadow-sm transition inline-flex items-center justify-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+            <span>Masuk dengan Google</span>
+          </button>
         </form>
 
         <!-- Form Register -->
@@ -120,6 +127,15 @@
           </div>
           <p id="regError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
           <button type="submit" class="w-full py-2.5 text-sm font-semibold text-white bg-emerald-600 rounded-xl hover:bg-emerald-700 shadow-sm transition">Buat Akun &amp; Masuk</button>
+          <div class="relative flex py-1 items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="flex-shrink mx-3 text-[11px] text-slate-400">atau</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+          <button type="button" id="btnGoogleRegister" class="w-full py-2.5 px-4 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 shadow-sm transition inline-flex items-center justify-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+            <span>Daftar dengan Google</span>
+          </button>
         </form>
         <p class="pt-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
           Support by <a href="https://garisdigital.id" target="_blank" rel="noopener" class="font-semibold text-brand-700 hover:underline">Garisdigital.id</a>
@@ -205,20 +221,6 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-
-    <!-- Notice Banner -->
-    <div id="demoBanner" class="mb-5 flex items-start justify-between gap-3 rounded-xl bg-brand-50 border border-brand-100 px-4 py-3 text-xs sm:text-sm text-brand-900 no-print">
-      <div class="flex items-start gap-2.5">
-        <i data-lucide="info" class="w-4 h-4 text-brand-700 mt-0.5 shrink-0"></i>
-        <p>Menggunakan data simulasi awal RT 004 / RW 014 (NIK/No.KK fiktif untuk demonstrasi). Seluruh data yang Anda input tersimpan otomatis di browser ini.</p>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="btnResetData" class="text-xs font-semibold text-brand-700 hover:underline">Reset</button>
-        <button type="button" id="btnCloseBanner" class="text-brand-700 hover:text-brand-900" aria-label="Tutup pemberitahuan">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
 
     <!-- ==================== TAB 1: RINGKASAN ==================== -->
     <section id="tab-ringkasan" class="space-y-6">
@@ -447,6 +449,12 @@
             <option value="2026-12" selected>Desember 2026</option>
             <option value="2027-01">Januari 2027</option>
           </select>
+          <button type="button" id="btnPaymentMethods" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-brand-800 bg-brand-50 border border-brand-200 rounded-lg hover:bg-brand-100">
+            <i data-lucide="qr-code" class="w-4 h-4"></i> Metode Bayar
+          </button>
+          <button type="button" id="btnBroadcastTagihan" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 shadow-sm">
+            <i data-lucide="send" class="w-4 h-4"></i> Tagihan WA
+          </button>
           <button type="button" id="btnSettingTarif" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50">
             <i data-lucide="settings" class="w-4 h-4"></i> Tarif
           </button>
@@ -758,16 +766,13 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
   <script>
-    const STORAGE_KEY = 'rt004_rw014_data_v3';
-    const USERS_KEY = 'rt004_rw014_users_v1';
+    const STORAGE_KEY = 'rt004_rw014_data_v4';
+    const USERS_KEY = 'rt004_rw014_users_v2';
     const SESSION_KEY = 'rt004_rw014_session_v1';
     const SHEETS_URL_KEY = 'rt004_rw014_sheets_url_v1';
 
     const DEFAULT_USERS = [
-      { id: 'u0', nama: 'Administrator RT 004', email: 'admin@rt004.id', hp: '0812-3456-7890', password: 'rt004123', role: 'admin_rt' },
-      { id: 'u1', nama: 'Budi Santoso (Ketua RT)', email: 'ketua@rt004.id', hp: '0812-3456-7890', password: 'rt004123', role: 'admin_rt' },
-      { id: 'u2', nama: 'Siti Rahma (Bendahara)', email: 'bendahara@rt004.id', hp: '0813-9876-5432', password: 'bendahara123', role: 'bendahara' },
-      { id: 'u3', nama: 'Dedi Kurniawan (Warga)', email: 'warga@rt004.id', hp: '0812-9988-7766', password: 'warga123', role: 'warga' }
+      { id: 'u0', nama: 'Administrator RT 004', email: 'admin@rt004.id', hp: '', password: 'rt004123', role: 'admin_rt' }
     ];
 
     function loadUsers() {
@@ -807,99 +812,33 @@
 
     const DEFAULT_DATA = {
       tarif: { kas: 25000, keamanan: 30000, sampah: 35000, sosial: 10000 },
-      kk: [
-        { id: 'kk1', noKK: '3276010400001001', alamat: 'Jl. Melati No. 01, RT 004/RW 014', koordinat: '-6.370412, 106.824115', kepala: 'Budi Santoso', pekerjaan: 'Karyawan Swasta', statusRumah: 'Tetap', hp: '0812-3456-7890', kontakDarurat: 'Ratna Dewi (0812-3456-7891)' },
-        { id: 'kk2', noKK: '3276010400001002', alamat: 'Jl. Melati No. 02, RT 004/RW 014', koordinat: '-6.370520, 106.824230', kepala: 'Siti Rahma', pekerjaan: 'Wiraswasta', statusRumah: 'Tetap', hp: '0813-9876-5432', kontakDarurat: 'Nabila Putri (0813-9876-5400)' },
-        { id: 'kk3', noKK: '3276010400001003', alamat: 'Jl. Melati No. 03, RT 004/RW 014', koordinat: '-6.370618, 106.824342', kepala: 'Ahmad Hidayat', pekerjaan: 'PNS', statusRumah: 'Tetap', hp: '0857-1122-3344', kontakDarurat: 'Sri Wahyuni (0857-1122-3355)' },
-        { id: 'kk4', noKK: '3276010400001004', alamat: 'Jl. Melati No. 04, RT 004/RW 014', koordinat: '-6.370745, 106.824410', kepala: 'Rina Marlina', pekerjaan: 'Desainer', statusRumah: 'Kontrak', hp: '0878-4455-6677', kontakDarurat: 'Hadi Saputra (0812-8877-6655)' },
-        { id: 'kk5', noKK: '3276010400001005', alamat: 'Jl. Kenanga No. 01, RT 004/RW 014', koordinat: '-6.371022, 106.823980', kepala: 'Dedi Kurniawan', pekerjaan: 'Teknisi', statusRumah: 'Tetap', hp: '0812-9988-7766', kontakDarurat: 'Ayu Lestari (0812-9988-7700)' },
-        { id: 'kk6', noKK: '3276010400001006', alamat: 'Jl. Kenanga No. 02, RT 004/RW 014', koordinat: '-6.371150, 106.824090', kepala: 'Hendra Wijaya', pekerjaan: 'Pensiunan', statusRumah: 'Tetap', hp: '0811-2233-4455', kontakDarurat: 'Budi Santoso (0812-3456-7890)' },
-        { id: 'kk7', noKK: '3276010400001007', alamat: 'Jl. Kenanga No. 03, RT 004/RW 014', koordinat: '-6.371264, 106.824198', kepala: 'Lestari Putri', pekerjaan: 'Karyawan Swasta', statusRumah: 'Kontrak', hp: '0852-6677-8899', kontakDarurat: 'Sari Dewi (0852-6677-0011)' },
-        { id: 'kk8', noKK: '3276010400001008', alamat: 'Jl. Mawar No. 01, RT 004/RW 014', koordinat: '-6.370890, 106.824620', kepala: 'Yusuf Maulana', pekerjaan: 'Wirausaha', statusRumah: 'Tetap', hp: '0813-3344-5566', kontakDarurat: 'Ahmad Hidayat (0857-1122-3344)' }
-      ],
-      penduduk: [
-        { id: 'p1', kkId: 'kk1', nik: '3276011505800001', nama: 'Budi Santoso', jk: 'L', tglLahir: '1980-05-15', hubungan: 'Kepala Keluarga', alamat: 'Jl. Melati No. 01, RT 004/RW 014', koordinat: '-6.370412, 106.824115', hp: '0812-3456-7890', kontakDarurat: 'Ratna Dewi (0812-3456-7891)', pekerjaan: 'Karyawan Swasta' },
-        { id: 'p2', kkId: 'kk1', nik: '3276015208830002', nama: 'Ratna Dewi', jk: 'P', tglLahir: '1983-08-12', hubungan: 'Istri', alamat: 'Jl. Melati No. 01, RT 004/RW 014', koordinat: '-6.370412, 106.824115', hp: '0812-3456-7891', kontakDarurat: 'Budi Santoso (0812-3456-7890)', pekerjaan: 'Ibu Rumah Tangga' },
-        { id: 'p3', kkId: 'kk1', nik: '3276011003100003', nama: 'Dimas Pratama', jk: 'L', tglLahir: '2010-03-10', hubungan: 'Anak', alamat: 'Jl. Melati No. 01, RT 004/RW 014', koordinat: '-6.370412, 106.824115', hp: '-', kontakDarurat: 'Budi Santoso (0812-3456-7890)', pekerjaan: 'Pelajar' },
-        { id: 'p4', kkId: 'kk2', nik: '3276016004780001', nama: 'Siti Rahma', jk: 'P', tglLahir: '1978-04-20', hubungan: 'Kepala Keluarga', alamat: 'Jl. Melati No. 02, RT 004/RW 014', koordinat: '-6.370520, 106.824230', hp: '0813-9876-5432', kontakDarurat: 'Nabila Putri (0813-9876-5400)', pekerjaan: 'Wiraswasta' },
-        { id: 'p5', kkId: 'kk2', nik: '3276014511080002', nama: 'Nabila Putri', jk: 'P', tglLahir: '2008-11-05', hubungan: 'Anak', alamat: 'Jl. Melati No. 02, RT 004/RW 014', koordinat: '-6.370520, 106.824230', hp: '0813-9876-5400', kontakDarurat: 'Siti Rahma (0813-9876-5432)', pekerjaan: 'Pelajar' },
-        { id: 'p6', kkId: 'kk3', nik: '3276010807750001', nama: 'Ahmad Hidayat', jk: 'L', tglLahir: '1975-07-08', hubungan: 'Kepala Keluarga', alamat: 'Jl. Melati No. 03, RT 004/RW 014', koordinat: '-6.370618, 106.824342', hp: '0857-1122-3344', kontakDarurat: 'Sri Wahyuni (0857-1122-3355)', pekerjaan: 'PNS' },
-        { id: 'p7', kkId: 'kk3', nik: '3276015502790002', nama: 'Sri Wahyuni', jk: 'P', tglLahir: '1979-02-15', hubungan: 'Istri', alamat: 'Jl. Melati No. 03, RT 004/RW 014', koordinat: '-6.370618, 106.824342', hp: '0857-1122-3355', kontakDarurat: 'Ahmad Hidayat (0857-1122-3344)', pekerjaan: 'Guru' },
-        { id: 'p8', kkId: 'kk4', nik: '3276014909920001', nama: 'Rina Marlina', jk: 'P', tglLahir: '1992-09-09', hubungan: 'Kepala Keluarga', alamat: 'Jl. Melati No. 04, RT 004/RW 014', koordinat: '-6.370745, 106.824410', hp: '0878-4455-6677', kontakDarurat: 'Hadi Saputra (0812-8877-6655)', pekerjaan: 'Desainer' },
-        { id: 'p9', kkId: 'kk5', nik: '3276011201850001', nama: 'Dedi Kurniawan', jk: 'L', tglLahir: '1985-01-12', hubungan: 'Kepala Keluarga', alamat: 'Jl. Kenanga No. 01, RT 004/RW 014', koordinat: '-6.371022, 106.823980', hp: '0812-9988-7766', kontakDarurat: 'Ayu Lestari (0812-9988-7700)', pekerjaan: 'Teknisi' },
-        { id: 'p10', kkId: 'kk5', nik: '3276016106880002', nama: 'Ayu Lestari', jk: 'P', tglLahir: '1988-06-21', hubungan: 'Istri', alamat: 'Jl. Kenanga No. 01, RT 004/RW 014', koordinat: '-6.371022, 106.823980', hp: '0812-9988-7700', kontakDarurat: 'Dedi Kurniawan (0812-9988-7766)', pekerjaan: 'Pegawai Bank' },
-        { id: 'p11', kkId: 'kk5', nik: '3276010509220003', nama: 'Rafif Alfarizi', jk: 'L', tglLahir: '2022-09-05', hubungan: 'Anak', alamat: 'Jl. Kenanga No. 01, RT 004/RW 014', koordinat: '-6.371022, 106.823980', hp: '-', kontakDarurat: 'Dedi Kurniawan (0812-9988-7766)', pekerjaan: 'Belum Sekolah' },
-        { id: 'p12', kkId: 'kk6', nik: '3276011903620001', nama: 'Hendra Wijaya', jk: 'L', tglLahir: '1962-03-19', hubungan: 'Kepala Keluarga', alamat: 'Jl. Kenanga No. 02, RT 004/RW 014', koordinat: '-6.371150, 106.824090', hp: '0811-2233-4455', kontakDarurat: 'Budi Santoso (0812-3456-7890)', pekerjaan: 'Pensiunan' },
-        { id: 'p13', kkId: 'kk7', nik: '3276014207950001', nama: 'Lestari Putri', jk: 'P', tglLahir: '1995-07-02', hubungan: 'Kepala Keluarga', alamat: 'Jl. Kenanga No. 03, RT 004/RW 014', koordinat: '-6.371264, 106.824198', hp: '0852-6677-8899', kontakDarurat: 'Sari Dewi (0852-6677-0011)', pekerjaan: 'Karyawan Swasta' },
-        { id: 'p14', kkId: 'kk8', nik: '3276012511810001', nama: 'Yusuf Maulana', jk: 'L', tglLahir: '1981-11-25', hubungan: 'Kepala Keluarga', alamat: 'Jl. Mawar No. 01, RT 004/RW 014', koordinat: '-6.370890, 106.824620', hp: '0813-3344-5566', kontakDarurat: 'Ahmad Hidayat (0857-1122-3344)', pekerjaan: 'Wirausaha' }
-      ],
-      iuranPayments: {
-        '2026-12': {
-          kk1: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk2: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk3: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk4: { kas: true, keamanan: false, sampah: true, sosial: false },
-          kk5: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk6: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk7: { kas: false, keamanan: false, sampah: false, sosial: false },
-          kk8: { kas: true, keamanan: true, sampah: true, sosial: false }
-        },
-        '2026-11': {
-          kk1: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk2: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk3: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk4: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk5: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk6: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk7: { kas: true, keamanan: true, sampah: true, sosial: true },
-          kk8: { kas: true, keamanan: true, sampah: true, sosial: true }
-        }
+      paymentConfig: {
+        atasNama: 'Kas Lingkungan RT 004 RW 014',
+        qrisMerchant: 'KAS RT 004 RW 014',
+        qrisNmid: '',
+        qrisImage: '',
+        banks: [
+          { bank: 'BCA', norek: '', an: '' },
+          { bank: 'BRI', norek: '', an: '' },
+          { bank: 'Mandiri', norek: '', an: '' }
+        ],
+        wallets: [
+          { app: 'ShopeePay', nomor: '', an: '' },
+          { app: 'GoPay', nomor: '', an: '' },
+          { app: 'OVO', nomor: '', an: '' },
+          { app: 'DANA', nomor: '', an: '' }
+        ]
       },
-      kas: [
-        { id: 'k1', tanggal: '2026-10-05', tipe: 'masuk', kategori: 'Iuran Warga', keterangan: 'Rekap Iuran Lengkap Warga (Oktober)', nominal: 800000, pj: 'Bu Siti Rahma' },
-        { id: 'k2', tanggal: '2026-10-12', tipe: 'keluar', kategori: 'Kebersihan & Sampah', keterangan: 'Upah Petugas Angkut Sampah', nominal: 350000, pj: 'Pak Ahmad Hidayat' },
-        { id: 'k3', tanggal: '2026-11-05', tipe: 'masuk', kategori: 'Iuran Warga', keterangan: 'Rekap Iuran Lengkap Warga (November)', nominal: 800000, pj: 'Bu Siti Rahma' },
-        { id: 'k4', tanggal: '2026-11-18', tipe: 'keluar', kategori: 'Keamanan & Ronda', keterangan: 'Logistik & Kopi Ronda Malam', nominal: 220000, pj: 'Pak Dedi Kurniawan' },
-        { id: 'k5', tanggal: '2026-12-06', tipe: 'masuk', kategori: 'Donasi Warga', keterangan: 'Sumbangan Perbaikan Lampu Gang 2', nominal: 500000, pj: 'Pak Hendra Wijaya' },
-        { id: 'k6', tanggal: '2026-12-10', tipe: 'keluar', kategori: 'Listrik & Penerangan', keterangan: 'Beli 4 Lampu LED Jalan & Token PJU', nominal: 340000, pj: 'Pak Budi Santoso' },
-        { id: 'k7', tanggal: '2026-12-15', tipe: 'keluar', kategori: 'Sosial & Kegiatan', keterangan: 'Konsumsi Kerja Bakti Saluran Air', nominal: 280000, pj: 'Ibu-ibu PKK' },
-        { id: 'k8', tanggal: '2026-12-20', tipe: 'masuk', kategori: 'Iuran Warga', keterangan: 'Setoran Iuran Desember (Gelombang 1)', nominal: 625000, pj: 'Bu Siti Rahma' }
-      ],
-      surat: [
-        { id: 'sr1', nomor: '001/RT.004/RW.014/XII/2026', tanggal: '2026-12-18', nama: 'Rina Marlina', nik: '3276014909920001', jenis: 'Surat Keterangan Domisili', keperluan: 'Pengurusan administrasi perpanjangan rekening bank', status: 'Selesai' },
-        { id: 'sr2', nomor: '002/RT.004/RW.014/XII/2026', tanggal: '2026-12-26', nama: 'Yusuf Maulana', nik: '3276012511810001', jenis: 'Surat Keterangan Usaha (SKU)', keperluan: 'Pengajuan permodalan usaha kuliner rumahan', status: 'Disetujui' },
-        { id: 'sr3', nomor: '003/RT.004/RW.014/XII/2026', tanggal: '2026-12-29', nama: 'Lestari Putri', nik: '3276014207950001', jenis: 'Pengantar KTP / KK', keperluan: 'Perubahan alamat pada KTP elektronik', status: 'Menunggu' }
-      ],
-      wasteReports: [
-        { id: 's1', tanggal: '2026-12-28', lokasi: 'Ujung Gang Blok B', jenis: 'Sampah Menumpuk', keterangan: 'Tumpukan kardus dan ranting pohon pasca pemangkasan.', pelapor: 'Pak Dedi', status: 'Diproses' },
-        { id: 's2', tanggal: '2026-12-26', lokasi: 'Blok A No. 04', jenis: 'Angkut Khusus', keterangan: 'Permintaan angkut sisa perabot kayu.', pelapor: 'Bu Rina', status: 'Menunggu' },
-        { id: 's3', tanggal: '2026-12-20', lokasi: 'TPS Sementara RT 04', jenis: 'Bak Sampah Penuh', keterangan: 'Sudah diangkut armada RW pukul 09.15 WIB.', pelapor: 'Bu Siti', status: 'Selesai' }
-      ],
-      needs: [
-        { id: 'n1', judul: 'Perbaikan Lampu Jalan Depan Blok B2', kategori: 'Penerangan', lokasi: 'Gang Blok B', keterangan: 'Lampu PJU padam saat malam hari, rawan gelap.', estimasi: 180000, pelapor: 'Dedi Kurniawan', tanggal: '2026-12-24', status: 'Diproses', votes: 12 },
-        { id: 'n2', judul: 'Normalisasi Saluran Air Dekat Taman', kategori: 'Drainase / Saluran', lokasi: 'Perempatan Blok A–C', keterangan: 'Lumpur dan sampah plastik menyumbat selokan saat hujan deras.', estimasi: 450000, pelapor: 'Yusuf Maulana', tanggal: '2026-12-22', status: 'Menunggu', votes: 18 },
-        { id: 'n3', judul: 'Pengadaan Senter & Rompi Ronda', kategori: 'Keamanan / Ronda', lokasi: 'Pos Ronda RT 004', keterangan: 'Perlengkapan tambahan untuk piket malam.', estimasi: 250000, pelapor: 'Ahmad Hidayat', tanggal: '2026-12-18', status: 'Menunggu', votes: 9 },
-        { id: 'n4', judul: 'Penambalan Jalan Berlubang Gang 1', kategori: 'Jalan & Infrastruktur', lokasi: 'Masuk Blok A', keterangan: 'Sudah dicor bersama saat kerja bakti hari Minggu.', estimasi: 600000, pelapor: 'Budi Santoso', tanggal: '2026-12-10', status: 'Selesai', votes: 21 }
-      ],
-      announcements: [
-        { id: 'a1', judul: 'Kerja Bakti Akhir Tahun & Pembersihan Got', tanggal: '2027-01-03', jam: '07.00 WIB', lokasi: 'Titik Kumpul Pos Ronda', isi: 'Diharapkan perwakilan setiap KK membawa alat kebersihan. Konsumsi disediakan kas RT.' },
-        { id: 'a2', judul: 'Batas Akhir Pembayaran Iuran Desember', tanggal: '2026-12-31', jam: '20.00 WIB', lokasi: 'Bendahara (Blok A-02)', isi: 'Iuran lengkap (Kas, Keamanan, Sampah, Sosial) dapat dibayarkan langsung ke Ibu Siti Rahma.' },
-        { id: 'a3', judul: 'Rapat Koordinasi Keamanan & CCTV', tanggal: '2027-01-09', jam: '19.30 WIB', lokasi: 'Balai Warga RW 014', isi: 'Pembahasan jadwal piket ronda Januari dan rencana pemasangan CCTV gerbang.' }
-      ],
-      contacts: [
-        { peran: 'Ketua RT 004', nama: 'Budi Santoso', telp: '0812-3456-7890' },
-        { peran: 'Bendahara RT', nama: 'Siti Rahma', telp: '0813-9876-5432' },
-        { peran: 'Sekretaris & Keamanan', nama: 'Ahmad Hidayat', telp: '0857-1122-3344' },
-        { peran: 'Petugas Sampah', nama: 'Pak Jono', telp: '0896-5544-3322' },
-        { peran: 'Pos Satpam / Darurat', nama: 'Pos Gerbang Utama', telp: '0821-0000-0114' }
-      ],
-      inventory: [
-        { nama: 'Tenda Lipat Kegiatan', jumlah: '2 unit', kondisi: 'Baik' },
-        { nama: 'Kursi Plastik Warga', jumlah: '40 buah', kondisi: 'Baik' },
-        { nama: 'Gerobak Sampah', jumlah: '1 unit', kondisi: 'Perlu las' },
-        { nama: 'Speaker / Pengeras Suara', jumlah: '1 set', kondisi: 'Baik' },
-        { nama: 'Tangga Aluminium Lipat', jumlah: '1 unit', kondisi: 'Baik' }
-      ]
+      kk: [],
+      penduduk: [],
+      iuranPayments: {},
+      kas: [],
+      surat: [],
+      wasteReports: [],
+      needs: [],
+      announcements: [],
+      contacts: [],
+      inventory: []
     };
 
     let state = loadState();
@@ -970,6 +909,7 @@
       setHide('btnAddWargaIndividu', !canManage('penduduk'));
       setHide('btnExportPendudukCsv', !canManage('penduduk'));
       setHide('btnSettingTarif', !canManage('iuran'));
+      setHide('btnBroadcastTagihan', currentRole !== 'admin_rt');
       setHide('btnSyncIuranToKas', !canManage('kas'));
       setHide('btnExportIuranCsv', isWarga);
       setHide('btnAddKas', !canManage('kas'));
@@ -1100,6 +1040,15 @@
       return { masuk, keluar, saldo: masuk - keluar };
     }
 
+    function ensurePaymentConfig() {
+      if (!state.paymentConfig) {
+        state.paymentConfig = JSON.parse(JSON.stringify(DEFAULT_DATA.paymentConfig));
+      }
+      if (!Array.isArray(state.paymentConfig.banks)) state.paymentConfig.banks = JSON.parse(JSON.stringify(DEFAULT_DATA.paymentConfig.banks));
+      if (!Array.isArray(state.paymentConfig.wallets)) state.paymentConfig.wallets = JSON.parse(JSON.stringify(DEFAULT_DATA.paymentConfig.wallets));
+      return state.paymentConfig;
+    }
+
     function ensurePeriod(periode) {
       if (!state.iuranPayments[periode]) state.iuranPayments[periode] = {};
       state.kk.forEach(k => {
@@ -1188,7 +1137,7 @@
 
     function renderOverviewLists() {
       const kasRecent = [...state.kas].sort((a, b) => b.tanggal.localeCompare(a.tanggal)).slice(0, 4);
-      document.getElementById('overviewRecentKas').innerHTML = kasRecent.map(k => `
+      document.getElementById('overviewRecentKas').innerHTML = kasRecent.length ? kasRecent.map(k => `
         <div class="py-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <p class="text-sm font-medium text-slate-900 truncate">${escapeHtml(k.keterangan)}</p>
@@ -1198,9 +1147,9 @@
             ${k.tipe === 'masuk' ? '+' : '-'}${formatRupiah(k.nominal)}
           </span>
         </div>
-      `).join('');
+      `).join('') : `<p class="text-xs text-slate-400 text-center py-6">Belum ada transaksi kas.</p>`;
 
-      document.getElementById('overviewRecentSurat').innerHTML = state.surat.slice(0, 3).map(s => `
+      document.getElementById('overviewRecentSurat').innerHTML = state.surat.length ? state.surat.slice(0, 3).map(s => `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(s.nama)}</span>
@@ -1208,9 +1157,9 @@
           </div>
           <p class="text-xs text-slate-500 mt-1">${escapeHtml(s.jenis)}</p>
         </div>
-      `).join('');
+      `).join('') : `<p class="text-xs text-slate-400 text-center py-6">Belum ada pengajuan surat.</p>`;
 
-      document.getElementById('overviewEvents').innerHTML = state.announcements.slice(0, 3).map(a => `
+      document.getElementById('overviewEvents').innerHTML = state.announcements.length ? state.announcements.slice(0, 3).map(a => `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-brand-700">${formatDate(a.tanggal)}</span>
@@ -1218,7 +1167,7 @@
           </div>
           <p class="text-sm font-semibold text-slate-900 mt-1">${escapeHtml(a.judul)}</p>
         </div>
-      `).join('');
+      `).join('') : `<p class="text-xs text-slate-400 text-center py-6">Belum ada pengumuman.</p>`;
     }
 
     function renderOverviewCharts() {
@@ -1436,7 +1385,9 @@
               <span class="font-semibold text-sm ${isFull ? 'text-emerald-700' : paidAmt > 0 ? 'text-amber-700' : 'text-rose-600'}">${formatRupiah(paidAmt)}</span>
             </td>
             <td class="py-3 text-right whitespace-nowrap space-x-1 no-print">
-              ${!isFull && canManage('iuran') ? `<button type="button" onclick="lunasiSemuaIuran('${periode}','${k.id}')" class="px-2 py-1 text-[11px] font-semibold text-brand-700 bg-brand-50 border border-brand-200 rounded-md hover:bg-brand-100">Lunasi</button>` : ''}
+              ${!isFull ? `<button type="button" onclick="openPayIuranModal('${periode}','${k.id}')" class="px-2 py-1 text-[11px] font-semibold text-brand-800 bg-brand-50 border border-brand-200 rounded-md hover:bg-brand-100">Bayar</button>` : ''}
+              ${!isFull && currentRole === 'admin_rt' ? `<button type="button" onclick="sendSingleBillWa('${periode}','${k.id}')" class="px-2 py-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md hover:bg-emerald-100" title="Kirim pengingat tagihan via WA">WA</button>` : ''}
+              ${!isFull && canManage('iuran') ? `<button type="button" onclick="lunasiSemuaIuran('${periode}','${k.id}')" class="px-2 py-1 text-[11px] font-semibold text-sky-700 bg-sky-50 border border-sky-200 rounded-md hover:bg-sky-100">Lunasi</button>` : ''}
               <button type="button" onclick="showKuitansi('${periode}','${k.id}')" class="px-2 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 rounded-md hover:bg-slate-200">Kuitansi</button>
             </td>
           </tr>
@@ -1611,6 +1562,245 @@
       state.iuranPayments[periode][kkId] = { kas: true, keamanan: true, sampah: true, sosial: true };
       saveState(); renderAll(); showToast('Iuran KK ditandai Lunas Penuh');
     };
+    function getUnpaidAmount(periode, kkId) {
+      ensurePeriod(periode);
+      const p = state.iuranPayments[periode][kkId];
+      const unpaidItems = [];
+      let total = 0;
+      if (!p.kas) { unpaidItems.push(`Kas RT (${formatRupiah(state.tarif.kas)})`); total += state.tarif.kas; }
+      if (!p.keamanan) { unpaidItems.push(`Keamanan (${formatRupiah(state.tarif.keamanan)})`); total += state.tarif.keamanan; }
+      if (!p.sampah) { unpaidItems.push(`Sampah (${formatRupiah(state.tarif.sampah)})`); total += state.tarif.sampah; }
+      if (!p.sosial) { unpaidItems.push(`Sosial (${formatRupiah(state.tarif.sosial)})`); total += state.tarif.sosial; }
+      return { total, unpaidItems };
+    }
+
+    function buildPaymentTextSummary() {
+      const cfg = ensurePaymentConfig();
+      const bankLines = cfg.banks.map(b => `• ${b.bank}: ${b.norek} (a.n. ${b.an})`).join('\n');
+      const walletLines = cfg.wallets.map(w => `• ${w.app}: ${w.nomor}`).join('\n');
+      return `*Metode Pembayaran (Rekening Lingkungan):*\n_Transfer / m-Banking:_\n${bankLines}\n\n_E-Wallet:_\n${walletLines}\n\n_QRIS Lingkungan:_\n${cfg.qrisMerchant} (tersedia di aplikasi SIM-RT menu Iuran Warga)`;
+    }
+
+    window.sendSingleBillWa = function (periode, kkId) {
+      if (currentRole !== 'admin_rt') { showToast('Hanya Ketua RT / Admin yang dapat mengirim tagihan WA', 'error'); return; }
+      const k = state.kk.find(x => x.id === kkId);
+      if (!k) return;
+      const wa = formatWaNumber(k.hp);
+      if (!wa) { showToast('Nomor WhatsApp warga belum tersedia', 'error'); return; }
+      const { total, unpaidItems } = getUnpaidAmount(periode, kkId);
+      const msg = `*PENGINGAT TAGIHAN IURAN RT 004 / RW 014*\n\nYth. Bapak/Ibu *${k.kepala}*\nAlamat: ${k.alamat || '-'}\nPeriode: *${periode}*\n\nRincian belum terbayar:\n${unpaidItems.map(i => '- ' + i).join('\n')}\n\n*Total Tagihan: ${formatRupiah(total)}*\n\n${buildPaymentTextSummary()}\n\nMohon konfirmasi setelah melakukan pembayaran. Terima kasih.`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    };
+
+    window.openBroadcastTagihanModal = function () {
+      if (currentRole !== 'admin_rt') { showToast('Hanya Ketua RT / Admin yang dapat broadcast tagihan WA', 'error'); return; }
+      const periode = document.getElementById('iuranPeriode').value || '2026-12';
+      ensurePeriod(periode);
+      const unpaidList = state.kk.map(k => {
+        const info = getUnpaidAmount(periode, k.id);
+        return { kk: k, wa: formatWaNumber(k.hp), total: info.total, items: info.unpaidItems };
+      }).filter(x => x.total > 0);
+
+      const defaultMsg = `*PENGINGAT TAGIHAN IURAN RT 004 / RW 014*\n\nYth. Seluruh Warga RT 004 / RW 014,\nBerikut pengingat pembayaran iuran lingkungan periode *${periode}*:\n• Kas RT: ${formatRupiah(state.tarif.kas)}\n• Keamanan/Ronda: ${formatRupiah(state.tarif.keamanan)}\n• Sampah: ${formatRupiah(state.tarif.sampah)}\n• Dana Sosial: ${formatRupiah(state.tarif.sosial)}\n*Total/KK: ${formatRupiah(getTarifTotal())}*\n\n${buildPaymentTextSummary()}\n\nTerima kasih atas partisipasi dan kerja sama seluruh warga.`;
+
+      openModal(`Broadcast Tagihan Iuran WA (${periode})`, `
+        <div class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs font-semibold text-slate-700">Template Pesan Tagihan (Broadcast)</label>
+              <button type="button" id="btnCopyBillMsg" class="text-xs font-semibold text-brand-700 hover:underline">Salin Pesan</button>
+            </div>
+            <textarea id="billWaMsg" rows="7" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500/30">${escapeHtml(defaultMsg)}</textarea>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-700">Warga Belum Lunas (${unpaidList.length} KK)</span>
+            <button type="button" id="btnCopyUnpaidWa" class="px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 rounded-md hover:bg-slate-200">Salin Semua Nomor</button>
+          </div>
+          <div class="max-h-60 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl">
+            ${unpaidList.length ? unpaidList.map(x => `
+              <div class="px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50">
+                <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+                  <input type="checkbox" class="bill-wa-chk rounded border-slate-300 text-emerald-600" data-hp="${escapeHtml(x.kk.hp || '')}" ${x.wa ? 'checked' : 'disabled'} />
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(x.kk.kepala)} <span class="text-rose-600 font-bold">(${formatRupiah(x.total)})</span></p>
+                    <p class="text-[11px] text-slate-500 font-mono truncate">${escapeHtml(x.kk.hp || 'Belum ada No. HP')}</p>
+                  </div>
+                </label>
+                ${x.wa ? `<button type="button" onclick="sendSingleBillWa('${periode}','${x.kk.id}')" class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100">Kirim WA</button>` : `<span class="text-[10px] text-slate-400">No. kosong</span>`}
+              </div>
+            `).join('') : `<p class="p-4 text-xs text-emerald-700 text-center font-medium">Semua KK sudah lunas pada periode ini!</p>`}
+          </div>
+        </div>
+      `);
+
+      document.getElementById('btnCopyBillMsg').addEventListener('click', () => {
+        copyTextFallback(document.getElementById('billWaMsg').value, 'Pesan tagihan disalin');
+      });
+      document.getElementById('btnCopyUnpaidWa').addEventListener('click', () => {
+        const nums = Array.from(document.querySelectorAll('.bill-wa-chk:checked')).map(el => el.dataset.hp).filter(Boolean);
+        if (!nums.length) { showToast('Tidak ada nomor terpilih', 'error'); return; }
+        copyTextFallback(nums.join(', '), `${nums.length} nomor WA disalin`);
+      });
+    };
+
+    window.openPayIuranModal = function (periode, kkId) {
+      const k = state.kk.find(x => x.id === kkId);
+      if (!k) return;
+      const cfg = ensurePaymentConfig();
+      const { total, unpaidItems } = getUnpaidAmount(periode, kkId);
+      const bendaharaContact = state.contacts.find(c => /bendahara/i.test(c.peran)) || state.contacts[0];
+      const bendaharaWa = formatWaNumber(bendaharaContact ? bendaharaContact.telp : '081398765432');
+
+      openModal('Pembayaran Iuran Lingkungan', `
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs text-brand-800 font-medium">${escapeHtml(k.kepala)} • Periode ${escapeHtml(periode)}</p>
+              <p class="text-[11px] text-brand-700 mt-0.5">${unpaidItems.join(', ')}</p>
+            </div>
+            <p class="text-lg font-bold text-brand-900 shrink-0">${formatRupiah(total)}</p>
+          </div>
+
+          <!-- QRIS Lingkungan -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2 text-center">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-700">QRIS Rekening Lingkungan</p>
+            ${cfg.qrisImage ? `
+              <img src="${cfg.qrisImage}" alt="QRIS RT 004 RW 014" class="max-h-48 mx-auto rounded-lg border border-slate-200 object-contain" />
+            ` : `
+              <div class="w-40 h-40 mx-auto rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-400 p-3">
+                <i data-lucide="qr-code" class="w-10 h-10 mb-1"></i>
+                <span class="text-[10px] leading-tight">Gambar QRIS belum diunggah pengurus</span>
+              </div>
+            `}
+            <p class="text-xs font-semibold text-slate-900">${escapeHtml(cfg.qrisMerchant)}</p>
+            <p class="text-[11px] font-mono text-slate-500">NMID: ${escapeHtml(cfg.qrisNmid)}</p>
+          </div>
+
+          <!-- m-Banking -->
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-700">m-Banking / Transfer Bank</p>
+            <div class="space-y-1.5">
+              ${cfg.banks.map(b => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs">
+                  <div>
+                    <p class="font-bold text-slate-900">${escapeHtml(b.bank)} <span class="font-mono font-semibold text-brand-700 ml-1">${escapeHtml(b.norek)}</span></p>
+                    <p class="text-[11px] text-slate-500">a.n. ${escapeHtml(b.an)}</p>
+                  </div>
+                  <button type="button" onclick="copyTextFallback('${escapeHtml(b.norek)}','No. Rekening ${escapeHtml(b.bank)} disalin')" class="px-2 py-1 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-slate-100">Salin</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- E-Wallet -->
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-700">E-Wallet (ShopeePay, GoPay, OVO, DANA)</p>
+            <div class="grid grid-cols-2 gap-2">
+              ${cfg.wallets.map(w => `
+                <div class="p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-xs flex flex-col justify-between gap-1.5">
+                  <div>
+                    <p class="font-bold text-slate-900">${escapeHtml(w.app)}</p>
+                    <p class="font-mono text-[11px] text-brand-700">${escapeHtml(w.nomor)}</p>
+                  </div>
+                  <button type="button" onclick="copyTextFallback('${escapeHtml(w.nomor)}','Nomor ${escapeHtml(w.app)} disalin')" class="w-full py-1 rounded bg-white border border-slate-200 text-[10px] font-semibold text-slate-700 hover:bg-slate-100">Salin Nomor</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <a href="https://wa.me/${bendaharaWa}?text=${encodeURIComponent(`Halo Bendahara RT 004, saya *${k.kepala}* (${k.alamat || '-'}) sudah membayar iuran periode *${periode}* sebesar *${formatRupiah(total)}*. Mohon diverifikasi.`)}" target="_blank" rel="noopener" class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 inline-flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i> Konfirmasi Sudah Bayar via WA
+          </a>
+        </div>
+      `);
+    };
+
+    window.openPaymentMethodsModal = function () {
+      const cfg = ensurePaymentConfig();
+      const canEdit = canManage('iuran');
+      let qrisData = cfg.qrisImage || '';
+      openModal('Rekening & Metode Pembayaran Lingkungan', `
+        <div class="space-y-4">
+          ${canEdit ? `
+            <form id="formPaymentCfg" class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Nama Merchant QRIS</label>
+                <input name="qrisMerchant" value="${escapeHtml(cfg.qrisMerchant)}" class="w-full px-3 py-2 text-sm border rounded-lg" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">NMID QRIS</label>
+                <input name="qrisNmid" value="${escapeHtml(cfg.qrisNmid)}" class="w-full px-3 py-2 text-sm border rounded-lg font-mono" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Upload Gambar QRIS Resmi RT</label>
+                <input id="qrisFileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 border border-slate-200 rounded-lg p-1.5" />
+                ${qrisData ? `<img id="qrisPreviewImg" src="${qrisData}" class="max-h-36 mx-auto mt-2 rounded-lg border" />` : `<img id="qrisPreviewImg" src="" class="hidden max-h-36 mx-auto mt-2 rounded-lg border" />`}
+              </div>
+              <div class="border-t pt-3 space-y-2">
+                <p class="text-xs font-bold text-slate-700">Rekening m-Banking</p>
+                ${cfg.banks.map((b, i) => `
+                  <div class="grid grid-cols-3 gap-2">
+                    <input name="bank_name_${i}" value="${escapeHtml(b.bank)}" class="px-2 py-1.5 text-xs border rounded-lg font-semibold" />
+                    <input name="bank_norek_${i}" value="${escapeHtml(b.norek)}" class="px-2 py-1.5 text-xs border rounded-lg font-mono" />
+                    <input name="bank_an_${i}" value="${escapeHtml(b.an)}" class="px-2 py-1.5 text-xs border rounded-lg" />
+                  </div>
+                `).join('')}
+              </div>
+              <div class="border-t pt-3 space-y-2">
+                <p class="text-xs font-bold text-slate-700">Nomor E-Wallet (ShopeePay / GoPay / OVO / DANA)</p>
+                ${cfg.wallets.map((w, i) => `
+                  <div class="grid grid-cols-2 gap-2">
+                    <input name="wallet_app_${i}" value="${escapeHtml(w.app)}" class="px-2 py-1.5 text-xs border rounded-lg font-semibold" />
+                    <input name="wallet_num_${i}" value="${escapeHtml(w.nomor)}" class="px-2 py-1.5 text-xs border rounded-lg font-mono" />
+                  </div>
+                `).join('')}
+              </div>
+              <button type="submit" class="w-full py-2.5 text-sm font-semibold text-white bg-brand-700 rounded-lg hover:bg-brand-800">Simpan Metode Pembayaran</button>
+            </form>
+          ` : `
+            <p class="text-xs text-slate-600">Klik tombol <strong>Bayar</strong> pada baris KK Anda untuk melihat kode QRIS, nomor rekening m-Banking (BCA, BRI, Mandiri), dan E-Wallet (ShopeePay, GoPay, OVO, DANA).</p>
+            <div class="space-y-2">
+              ${cfg.banks.map(b => `<div class="p-2.5 rounded-lg bg-slate-50 border text-xs flex justify-between"><span><strong>${escapeHtml(b.bank)}</strong> ${escapeHtml(b.norek)}</span><button type="button" onclick="copyTextFallback('${escapeHtml(b.norek)}','No. Rekening disalin')" class="text-brand-700 font-semibold">Salin</button></div>`).join('')}
+              ${cfg.wallets.map(w => `<div class="p-2.5 rounded-lg bg-slate-50 border text-xs flex justify-between"><span><strong>${escapeHtml(w.app)}</strong> ${escapeHtml(w.nomor)}</span><button type="button" onclick="copyTextFallback('${escapeHtml(w.nomor)}','Nomor disalin')" class="text-brand-700 font-semibold">Salin</button></div>`).join('')}
+            </div>
+          `}
+        </div>
+      `);
+
+      if (canEdit) {
+        document.getElementById('qrisFileInput').addEventListener('change', async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            qrisData = await compressImageFile(file, 900, 0.8);
+            const prev = document.getElementById('qrisPreviewImg');
+            prev.src = qrisData;
+            prev.classList.remove('hidden');
+          } catch (err) {
+            showToast(err.message || 'Gagal memproses gambar QRIS', 'error');
+          }
+        });
+        document.getElementById('formPaymentCfg').addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          cfg.qrisMerchant = fd.get('qrisMerchant').trim();
+          cfg.qrisNmid = fd.get('qrisNmid').trim();
+          cfg.qrisImage = qrisData;
+          cfg.banks = cfg.banks.map((b, i) => ({
+            bank: fd.get(`bank_name_${i}`).trim(),
+            norek: fd.get(`bank_norek_${i}`).trim(),
+            an: fd.get(`bank_an_${i}`).trim()
+          }));
+          cfg.wallets = cfg.wallets.map((w, i) => ({
+            app: fd.get(`wallet_app_${i}`).trim(),
+            nomor: fd.get(`wallet_num_${i}`).trim(),
+            an: cfg.atasNama
+          }));
+          saveState(); closeModal(); showToast('Metode pembayaran & QRIS berhasil diperbarui');
+        });
+      }
+    };
+
     window.showKuitansi = function (periode, kkId) {
       const k = state.kk.find(x => x.id === kkId);
       if (!k) return;
@@ -2430,11 +2620,7 @@
     });
     document.getElementById('btnBackupModal').addEventListener('click', openBackupModal);
     document.getElementById('btnPrintPage').addEventListener('click', () => window.print());
-    document.getElementById('btnCloseBanner').addEventListener('click', () => document.getElementById('demoBanner').classList.add('hidden'));
-    document.getElementById('btnResetData').addEventListener('click', () => {
-      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      saveState(); renderAll(); showToast('Data direset ke simulasi awal', 'info');
-    });
+
 
     document.getElementById('btnQuickAdd').addEventListener('click', () => {
       openModal('Tambah Data Cepat', `
@@ -2449,6 +2635,8 @@
 
     document.getElementById('btnAddKK').addEventListener('click', openAddKKModal);
     document.getElementById('btnAddWargaIndividu').addEventListener('click', openAddIndividuModal);
+    document.getElementById('btnPaymentMethods').addEventListener('click', openPaymentMethodsModal);
+    document.getElementById('btnBroadcastTagihan').addEventListener('click', openBroadcastTagihanModal);
     document.getElementById('btnSettingTarif').addEventListener('click', openTarifModal);
     document.getElementById('btnSheetsSync').addEventListener('click', openSheetsSyncModal);
     document.getElementById('btnAddKas').addEventListener('click', openKasModal);
@@ -2603,6 +2791,53 @@
       applyAuthUI();
       showToast('Akun berhasil dibuat! Selamat datang, ' + nama);
     });
+
+    function handleGoogleAuth(mode) {
+      const cfg = window.SIM_RT_CONFIG;
+      if (cfg && cfg.USE_LOCAL_MODE === false && cfg.SUPABASE_URL && cfg.SUPABASE_URL.startsWith('https://')) {
+        const redirectTo = encodeURIComponent(window.location.origin + window.location.pathname);
+        window.location.href = `${cfg.SUPABASE_URL}/auth/v1/authorize?provider=google&redirect_to=${redirectTo}`;
+        return;
+      }
+
+      openModal(mode === 'register' ? 'Daftar dengan Akun Google' : 'Masuk dengan Akun Google', `
+        <form id="formGoogleLocal" class="space-y-3.5">
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900">
+            Pada versi online yang sudah terhubung ke <strong>Supabase Auth (Google Provider)</strong>, tombol ini otomatis membuka login Google resmi. Untuk mode lokal saat ini, masukkan email Google Anda:
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Email Google</label>
+            <input id="gEmail" type="email" required placeholder="namaanda@gmail.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Nama Lengkap</label>
+            <input id="gNama" type="text" required placeholder="Nama akun Google Anda" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500/30" />
+          </div>
+          <p class="text-[11px] text-slate-500">Akun Google baru otomatis mendapat akses <strong>Warga</strong> demi keamanan data RT (dapat diubah oleh Administrator di Supabase).</p>
+          <button type="submit" class="w-full py-2.5 text-sm font-semibold text-white bg-brand-700 rounded-xl hover:bg-brand-800 shadow-sm">Lanjutkan dengan Google</button>
+        </form>
+      `);
+
+      document.getElementById('formGoogleLocal').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = document.getElementById('gEmail').value.trim().toLowerCase();
+        const nama = document.getElementById('gNama').value.trim();
+        let existing = usersDb.find(u => u.email.toLowerCase() === email);
+        if (!existing) {
+          existing = { id: uid('u'), nama, email, hp: '-', password: '', role: 'warga', provider: 'google' };
+          usersDb.push(existing);
+          saveUsers(usersDb);
+        }
+        activeUser = { id: existing.id, nama: existing.nama, email: existing.email, hp: existing.hp || '-', role: existing.role, provider: 'google' };
+        saveSession(activeUser);
+        closeModal();
+        applyAuthUI();
+        showToast('Masuk dengan Google sebagai ' + activeUser.nama);
+      });
+    }
+
+    document.getElementById('btnGoogleLogin').addEventListener('click', () => handleGoogleAuth('login'));
+    document.getElementById('btnGoogleRegister').addEventListener('click', () => handleGoogleAuth('register'));
 
     // Logout
     document.getElementById('btnLogout').addEventListener('click', () => {
