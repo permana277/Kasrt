@@ -521,6 +521,9 @@
           <p class="text-sm text-slate-500">Buku besar pemasukan, pengeluaran operasional, dan transparansi saldo warga</p>
         </div>
         <div class="flex items-center gap-2">
+          <button type="button" id="btnSheetsSync" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100">
+            <i data-lucide="table" class="w-4 h-4"></i> Google Sheets
+          </button>
           <button type="button" id="btnExportKasCsv" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50">
             <i data-lucide="download" class="w-4 h-4"></i> Ekspor CSV
           </button>
@@ -758,6 +761,7 @@
     const STORAGE_KEY = 'rt004_rw014_data_v3';
     const USERS_KEY = 'rt004_rw014_users_v1';
     const SESSION_KEY = 'rt004_rw014_session_v1';
+    const SHEETS_URL_KEY = 'rt004_rw014_sheets_url_v1';
 
     const DEFAULT_USERS = [
       { id: 'u0', nama: 'Administrator RT 004', email: 'admin@rt004.id', hp: '0812-3456-7890', password: 'rt004123', role: 'admin_rt' },
@@ -969,6 +973,7 @@
       setHide('btnSyncIuranToKas', !canManage('kas'));
       setHide('btnExportIuranCsv', isWarga);
       setHide('btnAddKas', !canManage('kas'));
+      setHide('btnSheetsSync', !canManage('kas'));
       setHide('btnAddAnnouncement', !canManage('info'));
 
       // Toggle quick-nav buttons inside Ringkasan
@@ -1683,6 +1688,118 @@
       `);
     };
 
+    window.openSheetsSyncModal = function () {
+      let savedUrl = '';
+      try { savedUrl = localStorage.getItem(SHEETS_URL_KEY) || ''; } catch (e) {}
+      openModal('Sinkronisasi Google Spreadsheets (Kas RT)', `
+        <div class="space-y-4">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+            <p class="font-semibold">Hubungkan Laporan Kas ke Google Sheets</p>
+            <p>Pasang file <code>google-apps-script-keuangan.gs</code> (ada di paket ZIP) ke <strong>Ekstensi → Apps Script</strong> di Google Spreadsheet Anda, deploy sebagai <strong>Web app</strong> (akses: <em>Anyone</em>), lalu tempel URL-nya di bawah ini.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">URL Google Apps Script Web App</label>
+            <input id="sheetsWebAppUrl" type="url" value="${escapeHtml(savedUrl)}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" id="btnPushSheets" class="py-2.5 px-3 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i> Kirim ke Google Sheets
+            </button>
+            <button type="button" id="btnPullSheets" class="py-2.5 px-3 rounded-lg text-xs font-semibold text-brand-800 bg-brand-50 border border-brand-200 hover:bg-brand-100 inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="download-cloud" class="w-4 h-4"></i> Tarik dari Google Sheets
+            </button>
+          </div>
+          <p id="sheetsSyncStatus" class="hidden text-xs rounded-lg px-3 py-2 border"></p>
+        </div>
+      `);
+
+      const getUrl = () => {
+        const u = document.getElementById('sheetsWebAppUrl').value.trim();
+        if (!u || !u.startsWith('https://')) {
+          showToast('Masukkan URL Web App Google Apps Script yang valid (https://...)', 'error');
+          return null;
+        }
+        try { localStorage.setItem(SHEETS_URL_KEY, u); } catch (e) {}
+        return u;
+      };
+      const setStatus = (msg, ok = true) => {
+        const el = document.getElementById('sheetsSyncStatus');
+        el.textContent = msg;
+        el.className = `text-xs rounded-lg px-3 py-2 border ${ok ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}`;
+        el.classList.remove('hidden');
+      };
+
+      document.getElementById('btnPushSheets').addEventListener('click', async () => {
+        const url = getUrl();
+        if (!url) return;
+        setStatus('Mengirim ' + state.kas.length + ' transaksi ke Google Sheets...', true);
+        try {
+          const cleanKas = state.kas.map(k => ({
+            id: k.id,
+            tanggal: k.tanggal,
+            tipe: k.tipe,
+            kategori: k.kategori,
+            keterangan: k.keterangan,
+            nominal: Number(k.nominal) || 0,
+            pj: k.pj || '',
+            buktiNama: k.buktiNama || '',
+            updatedInfo: k.updatedInfo || ''
+          }));
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ data: cleanKas })
+          });
+          const json = await res.json();
+          if (json && json.ok) {
+            setStatus(`Berhasil sinkronisasi! Ditambahkan: ${json.added}, Diperbarui: ${json.updated}.`, true);
+            showToast('Data kas tersimpan di Google Sheets');
+          } else {
+            setStatus('Gagal sinkronisasi: ' + (json.error || 'Respons tidak valid'), false);
+          }
+        } catch (err) {
+          setStatus('Tidak dapat terhubung ke URL Apps Script. Pastikan akses Web App diset ke "Anyone".', false);
+        }
+      });
+
+      document.getElementById('btnPullSheets').addEventListener('click', async () => {
+        const url = getUrl();
+        if (!url) return;
+        setStatus('Mengambil data kas dari Google Sheets...', true);
+        try {
+          const res = await fetch(url);
+          const json = await res.json();
+          if (json && json.ok && Array.isArray(json.data)) {
+            const byId = {};
+            state.kas.forEach(k => byId[k.id] = k);
+            json.data.forEach(row => {
+              const prev = byId[row.id] || {};
+              byId[row.id] = {
+                ...prev,
+                id: row.id,
+                tanggal: row.tanggal,
+                tipe: row.tipe,
+                kategori: row.kategori,
+                keterangan: row.keterangan,
+                nominal: Number(row.nominal) || 0,
+                pj: row.pj || '',
+                buktiNama: row.buktiNama || prev.buktiNama || '',
+                updatedInfo: row.updatedInfo || prev.updatedInfo || ''
+              };
+            });
+            state.kas = Object.values(byId);
+            saveState(); renderAll();
+            setStatus(`Berhasil menarik ${json.data.length} transaksi dari Google Sheets.`, true);
+            showToast('Data kas diperbarui dari Google Sheets');
+          } else {
+            setStatus('Gagal mengambil data: ' + (json.error || 'Format tidak valid'), false);
+          }
+        } catch (err) {
+          setStatus('Tidak dapat terhubung ke URL Apps Script. Periksa URL dan izin deployment.', false);
+        }
+      });
+    };
+
     window.openBackupModal = function () {
       openModal('Backup & Restore Data SIM-RT', `
         <div class="space-y-4">
@@ -2333,6 +2450,7 @@
     document.getElementById('btnAddKK').addEventListener('click', openAddKKModal);
     document.getElementById('btnAddWargaIndividu').addEventListener('click', openAddIndividuModal);
     document.getElementById('btnSettingTarif').addEventListener('click', openTarifModal);
+    document.getElementById('btnSheetsSync').addEventListener('click', openSheetsSyncModal);
     document.getElementById('btnAddKas').addEventListener('click', openKasModal);
     document.getElementById('btnAddSurat').addEventListener('click', openSuratModal);
     document.getElementById('btnAddWasteReport').addEventListener('click', openWasteModal);
