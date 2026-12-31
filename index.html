@@ -222,6 +222,20 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
 
+    <!-- Notice Banner -->
+    <div id="demoBanner" class="mb-5 flex items-start justify-between gap-3 rounded-xl bg-brand-50 border border-brand-100 px-4 py-3 text-xs sm:text-sm text-brand-900 no-print">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-brand-700 mt-0.5 shrink-0"></i>
+        <p>Menggunakan data simulasi awal RT 004 / RW 014 (NIK/No.KK fiktif untuk demonstrasi). Seluruh data yang Anda input tersimpan otomatis di browser ini.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btnResetData" class="text-xs font-semibold text-brand-700 hover:underline">Reset</button>
+        <button type="button" id="btnCloseBanner" class="text-brand-700 hover:text-brand-900" aria-label="Tutup pemberitahuan">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
     <!-- ==================== TAB 1: RINGKASAN ==================== -->
     <section id="tab-ringkasan" class="space-y-6">
       <!-- KPI Row -->
@@ -766,13 +780,16 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm no-print"></div>
 
   <script>
-    const STORAGE_KEY = 'rt004_rw014_data_v4';
-    const USERS_KEY = 'rt004_rw014_users_v2';
+    const STORAGE_KEY = 'rt004_rw014_data_v3';
+    const USERS_KEY = 'rt004_rw014_users_v1';
     const SESSION_KEY = 'rt004_rw014_session_v1';
     const SHEETS_URL_KEY = 'rt004_rw014_sheets_url_v1';
 
     const DEFAULT_USERS = [
-      { id: 'u0', nama: 'Administrator RT 004', email: 'admin@rt004.id', hp: '', password: 'rt004123', role: 'admin_rt' }
+      { id: 'u0', nama: 'Administrator RT 004', email: 'admin@rt004.id', hp: '0812-3456-7890', password: 'rt004123', role: 'admin_rt' },
+      { id: 'u1', nama: 'Budi Santoso (Ketua RT)', email: 'ketua@rt004.id', hp: '0812-3456-7890', password: 'rt004123', role: 'admin_rt' },
+      { id: 'u2', nama: 'Siti Rahma (Bendahara)', email: 'bendahara@rt004.id', hp: '0813-9876-5432', password: 'bendahara123', role: 'bendahara' },
+      { id: 'u3', nama: 'Dedi Kurniawan (Warga)', email: 'warga@rt004.id', hp: '0812-9988-7766', password: 'warga123', role: 'warga' }
     ];
 
     function loadUsers() {
@@ -814,31 +831,114 @@
       tarif: { kas: 25000, keamanan: 30000, sampah: 35000, sosial: 10000 },
       paymentConfig: {
         atasNama: 'Kas Lingkungan RT 004 RW 014',
-        qrisMerchant: 'KAS RT 004 RW 014',
-        qrisNmid: '',
+        qrisMerchant: 'KAS RT 004 RW 014 DEPOK',
+        qrisNmid: 'ID1020000000000 (Ganti NMID Resmi)',
         qrisImage: '',
         banks: [
-          { bank: 'BCA', norek: '', an: '' },
-          { bank: 'BRI', norek: '', an: '' },
-          { bank: 'Mandiri', norek: '', an: '' }
+          { bank: 'BCA', norek: '1234-567-890', an: 'Siti Rahma (Bendahara RT 004)' },
+          { bank: 'BRI', norek: '0123-01-000456-50-1', an: 'Kas RT 004 RW 014' },
+          { bank: 'Mandiri', norek: '123-00-0040140-1', an: 'Kas RT 004 RW 014' }
         ],
         wallets: [
-          { app: 'ShopeePay', nomor: '', an: '' },
-          { app: 'GoPay', nomor: '', an: '' },
-          { app: 'OVO', nomor: '', an: '' },
-          { app: 'DANA', nomor: '', an: '' }
+          { app: 'ShopeePay', nomor: '0813-9876-5432', an: 'Bendahara RT 004' },
+          { app: 'GoPay', nomor: '0813-9876-5432', an: 'Bendahara RT 004' },
+          { app: 'OVO', nomor: '0813-9876-5432', an: 'Bendahara RT 004' },
+          { app: 'DANA', nomor: '0813-9876-5432', an: 'Bendahara RT 004' }
         ]
       },
-      kk: [],
-      penduduk: [],
-      iuranPayments: {},
-      kas: [],
-      surat: [],
-      wasteReports: [],
-      needs: [],
-      announcements: [],
-      contacts: [],
-      inventory: []
+      kk: [
+        { id: 'kk1', noKK: '3276010400001001', alamat: 'Jl. Melati No. 01, RT 004/RW 014', koordinat: '-6.370412, 106.824115', kepala: 'Budi Santoso', pekerjaan: 'Karyawan Swasta', statusRumah: 'Tetap', hp: '0812-3456-7890', kontakDarurat: 'Ratna Dewi (0812-3456-7891)' },
+        { id: 'kk2', noKK: '3276010400001002', alamat: 'Jl. Melati No. 02, RT 004/RW 014', koordinat: '-6.370520, 106.824230', kepala: 'Siti Rahma', pekerjaan: 'Wiraswasta', statusRumah: 'Tetap', hp: '0813-9876-5432', kontakDarurat: 'Nabila Putri (0813-9876-5400)' },
+        { id: 'kk3', noKK: '3276010400001003', alamat: 'Jl. Melati No. 03, RT 004/RW 014', koordinat: '-6.370618, 106.824342', kepala: 'Ahmad Hidayat', pekerjaan: 'PNS', statusRumah: 'Tetap', hp: '0857-1122-3344', kontakDarurat: 'Sri Wahyuni (0857-1122-3355)' },
+        { id: 'kk4', noKK: '3276010400001004', alamat: 'Jl. Melati No. 04, RT 004/RW 014', koordinat: '-6.370745, 106.824410', kepala: 'Rina Marlina', pekerjaan: 'Desainer', statusRumah: 'Kontrak', hp: '0878-4455-6677', kontakDarurat: 'Hadi Saputra (0812-8877-6655)' },
+        { id: 'kk5', noKK: '3276010400001005', alamat: 'Jl. Kenanga No. 01, RT 004/RW 014', koordinat: '-6.371022, 106.823980', kepala: 'Dedi Kurniawan', pekerjaan: 'Teknisi', statusRumah: 'Tetap', hp: '0812-9988-7766', kontakDarurat: 'Ayu Lestari (0812-9988-7700)' },
+        { id: 'kk6', noKK: '3276010400001006', alamat: 'Jl. Kenanga No. 02, RT 004/RW 014', koordinat: '-6.371150, 106.824090', kepala: 'Hendra Wijaya', pekerjaan: 'Pensiunan', statusRumah: 'Tetap', hp: '0811-2233-4455', kontakDarurat: 'Budi Santoso (0812-3456-7890)' },
+        { id: 'kk7', noKK: '3276010400001007', alamat: 'Jl. Kenanga No. 03, RT 004/RW 014', koordinat: '-6.371264, 106.824198', kepala: 'Lestari Putri', pekerjaan: 'Karyawan Swasta', statusRumah: 'Kontrak', hp: '0852-6677-8899', kontakDarurat: 'Sari Dewi (0852-6677-0011)' },
+        { id: 'kk8', noKK: '3276010400001008', alamat: 'Jl. Mawar No. 01, RT 004/RW 014', koordinat: '-6.370890, 106.824620', kepala: 'Yusuf Maulana', pekerjaan: 'Wirausaha', statusRumah: 'Tetap', hp: '0813-3344-5566', kontakDarurat: 'Ahmad Hidayat (0857-1122-3344)' }
+      ],
+      penduduk: [
+        { id: 'p1', kkId: 'kk1', nik: '3276011505800001', nama: 'Budi Santoso', jk: 'L', tglLahir: '1980-05-15', hubungan: 'Kepala Keluarga', alamat: 'Jl. Melati No. 01, RT 004/RW 014', koordinat: '-6.370412, 106.824115', hp: '0812-3456-7890', kontakDarurat: 'Ratna Dewi (0812-3456-7891)', pekerjaan: 'Karyawan Swasta' },
+        { id: 'p2', kkId: 'kk1', nik: '3276015208830002', nama: 'Ratna Dewi', jk: 'P', tglLahir: '1983-08-12', hubungan: 'Istri', alamat: 'Jl. Melati No. 01, RT 004/RW 014', koordinat: '-6.370412, 106.824115', hp: '0812-3456-7891', kontakDarurat: 'Budi Santoso (0812-3456-7890)', pekerjaan: 'Ibu Rumah Tangga' },
+        { id: 'p3', kkId: 'kk1', nik: '3276011003100003', nama: 'Dimas Pratama', jk: 'L', tglLahir: '2010-03-10', hubungan: 'Anak', alamat: 'Jl. Melati No. 01, RT 004/RW 014', koordinat: '-6.370412, 106.824115', hp: '-', kontakDarurat: 'Budi Santoso (0812-3456-7890)', pekerjaan: 'Pelajar' },
+        { id: 'p4', kkId: 'kk2', nik: '3276016004780001', nama: 'Siti Rahma', jk: 'P', tglLahir: '1978-04-20', hubungan: 'Kepala Keluarga', alamat: 'Jl. Melati No. 02, RT 004/RW 014', koordinat: '-6.370520, 106.824230', hp: '0813-9876-5432', kontakDarurat: 'Nabila Putri (0813-9876-5400)', pekerjaan: 'Wiraswasta' },
+        { id: 'p5', kkId: 'kk2', nik: '3276014511080002', nama: 'Nabila Putri', jk: 'P', tglLahir: '2008-11-05', hubungan: 'Anak', alamat: 'Jl. Melati No. 02, RT 004/RW 014', koordinat: '-6.370520, 106.824230', hp: '0813-9876-5400', kontakDarurat: 'Siti Rahma (0813-9876-5432)', pekerjaan: 'Pelajar' },
+        { id: 'p6', kkId: 'kk3', nik: '3276010807750001', nama: 'Ahmad Hidayat', jk: 'L', tglLahir: '1975-07-08', hubungan: 'Kepala Keluarga', alamat: 'Jl. Melati No. 03, RT 004/RW 014', koordinat: '-6.370618, 106.824342', hp: '0857-1122-3344', kontakDarurat: 'Sri Wahyuni (0857-1122-3355)', pekerjaan: 'PNS' },
+        { id: 'p7', kkId: 'kk3', nik: '3276015502790002', nama: 'Sri Wahyuni', jk: 'P', tglLahir: '1979-02-15', hubungan: 'Istri', alamat: 'Jl. Melati No. 03, RT 004/RW 014', koordinat: '-6.370618, 106.824342', hp: '0857-1122-3355', kontakDarurat: 'Ahmad Hidayat (0857-1122-3344)', pekerjaan: 'Guru' },
+        { id: 'p8', kkId: 'kk4', nik: '3276014909920001', nama: 'Rina Marlina', jk: 'P', tglLahir: '1992-09-09', hubungan: 'Kepala Keluarga', alamat: 'Jl. Melati No. 04, RT 004/RW 014', koordinat: '-6.370745, 106.824410', hp: '0878-4455-6677', kontakDarurat: 'Hadi Saputra (0812-8877-6655)', pekerjaan: 'Desainer' },
+        { id: 'p9', kkId: 'kk5', nik: '3276011201850001', nama: 'Dedi Kurniawan', jk: 'L', tglLahir: '1985-01-12', hubungan: 'Kepala Keluarga', alamat: 'Jl. Kenanga No. 01, RT 004/RW 014', koordinat: '-6.371022, 106.823980', hp: '0812-9988-7766', kontakDarurat: 'Ayu Lestari (0812-9988-7700)', pekerjaan: 'Teknisi' },
+        { id: 'p10', kkId: 'kk5', nik: '3276016106880002', nama: 'Ayu Lestari', jk: 'P', tglLahir: '1988-06-21', hubungan: 'Istri', alamat: 'Jl. Kenanga No. 01, RT 004/RW 014', koordinat: '-6.371022, 106.823980', hp: '0812-9988-7700', kontakDarurat: 'Dedi Kurniawan (0812-9988-7766)', pekerjaan: 'Pegawai Bank' },
+        { id: 'p11', kkId: 'kk5', nik: '3276010509220003', nama: 'Rafif Alfarizi', jk: 'L', tglLahir: '2022-09-05', hubungan: 'Anak', alamat: 'Jl. Kenanga No. 01, RT 004/RW 014', koordinat: '-6.371022, 106.823980', hp: '-', kontakDarurat: 'Dedi Kurniawan (0812-9988-7766)', pekerjaan: 'Belum Sekolah' },
+        { id: 'p12', kkId: 'kk6', nik: '3276011903620001', nama: 'Hendra Wijaya', jk: 'L', tglLahir: '1962-03-19', hubungan: 'Kepala Keluarga', alamat: 'Jl. Kenanga No. 02, RT 004/RW 014', koordinat: '-6.371150, 106.824090', hp: '0811-2233-4455', kontakDarurat: 'Budi Santoso (0812-3456-7890)', pekerjaan: 'Pensiunan' },
+        { id: 'p13', kkId: 'kk7', nik: '3276014207950001', nama: 'Lestari Putri', jk: 'P', tglLahir: '1995-07-02', hubungan: 'Kepala Keluarga', alamat: 'Jl. Kenanga No. 03, RT 004/RW 014', koordinat: '-6.371264, 106.824198', hp: '0852-6677-8899', kontakDarurat: 'Sari Dewi (0852-6677-0011)', pekerjaan: 'Karyawan Swasta' },
+        { id: 'p14', kkId: 'kk8', nik: '3276012511810001', nama: 'Yusuf Maulana', jk: 'L', tglLahir: '1981-11-25', hubungan: 'Kepala Keluarga', alamat: 'Jl. Mawar No. 01, RT 004/RW 014', koordinat: '-6.370890, 106.824620', hp: '0813-3344-5566', kontakDarurat: 'Ahmad Hidayat (0857-1122-3344)', pekerjaan: 'Wirausaha' }
+      ],
+      iuranPayments: {
+        '2026-12': {
+          kk1: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk2: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk3: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk4: { kas: true, keamanan: false, sampah: true, sosial: false },
+          kk5: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk6: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk7: { kas: false, keamanan: false, sampah: false, sosial: false },
+          kk8: { kas: true, keamanan: true, sampah: true, sosial: false }
+        },
+        '2026-11': {
+          kk1: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk2: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk3: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk4: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk5: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk6: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk7: { kas: true, keamanan: true, sampah: true, sosial: true },
+          kk8: { kas: true, keamanan: true, sampah: true, sosial: true }
+        }
+      },
+      kas: [
+        { id: 'k1', tanggal: '2026-10-05', tipe: 'masuk', kategori: 'Iuran Warga', keterangan: 'Rekap Iuran Lengkap Warga (Oktober)', nominal: 800000, pj: 'Bu Siti Rahma' },
+        { id: 'k2', tanggal: '2026-10-12', tipe: 'keluar', kategori: 'Kebersihan & Sampah', keterangan: 'Upah Petugas Angkut Sampah', nominal: 350000, pj: 'Pak Ahmad Hidayat' },
+        { id: 'k3', tanggal: '2026-11-05', tipe: 'masuk', kategori: 'Iuran Warga', keterangan: 'Rekap Iuran Lengkap Warga (November)', nominal: 800000, pj: 'Bu Siti Rahma' },
+        { id: 'k4', tanggal: '2026-11-18', tipe: 'keluar', kategori: 'Keamanan & Ronda', keterangan: 'Logistik & Kopi Ronda Malam', nominal: 220000, pj: 'Pak Dedi Kurniawan' },
+        { id: 'k5', tanggal: '2026-12-06', tipe: 'masuk', kategori: 'Donasi Warga', keterangan: 'Sumbangan Perbaikan Lampu Gang 2', nominal: 500000, pj: 'Pak Hendra Wijaya' },
+        { id: 'k6', tanggal: '2026-12-10', tipe: 'keluar', kategori: 'Listrik & Penerangan', keterangan: 'Beli 4 Lampu LED Jalan & Token PJU', nominal: 340000, pj: 'Pak Budi Santoso' },
+        { id: 'k7', tanggal: '2026-12-15', tipe: 'keluar', kategori: 'Sosial & Kegiatan', keterangan: 'Konsumsi Kerja Bakti Saluran Air', nominal: 280000, pj: 'Ibu-ibu PKK' },
+        { id: 'k8', tanggal: '2026-12-20', tipe: 'masuk', kategori: 'Iuran Warga', keterangan: 'Setoran Iuran Desember (Gelombang 1)', nominal: 625000, pj: 'Bu Siti Rahma' }
+      ],
+      surat: [
+        { id: 'sr1', nomor: '001/RT.004/RW.014/XII/2026', tanggal: '2026-12-18', nama: 'Rina Marlina', nik: '3276014909920001', jenis: 'Surat Keterangan Domisili', keperluan: 'Pengurusan administrasi perpanjangan rekening bank', status: 'Selesai' },
+        { id: 'sr2', nomor: '002/RT.004/RW.014/XII/2026', tanggal: '2026-12-26', nama: 'Yusuf Maulana', nik: '3276012511810001', jenis: 'Surat Keterangan Usaha (SKU)', keperluan: 'Pengajuan permodalan usaha kuliner rumahan', status: 'Disetujui' },
+        { id: 'sr3', nomor: '003/RT.004/RW.014/XII/2026', tanggal: '2026-12-29', nama: 'Lestari Putri', nik: '3276014207950001', jenis: 'Pengantar KTP / KK', keperluan: 'Perubahan alamat pada KTP elektronik', status: 'Menunggu' }
+      ],
+      wasteReports: [
+        { id: 's1', tanggal: '2026-12-28', lokasi: 'Ujung Gang Blok B', jenis: 'Sampah Menumpuk', keterangan: 'Tumpukan kardus dan ranting pohon pasca pemangkasan.', pelapor: 'Pak Dedi', status: 'Diproses' },
+        { id: 's2', tanggal: '2026-12-26', lokasi: 'Blok A No. 04', jenis: 'Angkut Khusus', keterangan: 'Permintaan angkut sisa perabot kayu.', pelapor: 'Bu Rina', status: 'Menunggu' },
+        { id: 's3', tanggal: '2026-12-20', lokasi: 'TPS Sementara RT 04', jenis: 'Bak Sampah Penuh', keterangan: 'Sudah diangkut armada RW pukul 09.15 WIB.', pelapor: 'Bu Siti', status: 'Selesai' }
+      ],
+      needs: [
+        { id: 'n1', judul: 'Perbaikan Lampu Jalan Depan Blok B2', kategori: 'Penerangan', lokasi: 'Gang Blok B', keterangan: 'Lampu PJU padam saat malam hari, rawan gelap.', estimasi: 180000, pelapor: 'Dedi Kurniawan', tanggal: '2026-12-24', status: 'Diproses', votes: 12 },
+        { id: 'n2', judul: 'Normalisasi Saluran Air Dekat Taman', kategori: 'Drainase / Saluran', lokasi: 'Perempatan Blok A–C', keterangan: 'Lumpur dan sampah plastik menyumbat selokan saat hujan deras.', estimasi: 450000, pelapor: 'Yusuf Maulana', tanggal: '2026-12-22', status: 'Menunggu', votes: 18 },
+        { id: 'n3', judul: 'Pengadaan Senter & Rompi Ronda', kategori: 'Keamanan / Ronda', lokasi: 'Pos Ronda RT 004', keterangan: 'Perlengkapan tambahan untuk piket malam.', estimasi: 250000, pelapor: 'Ahmad Hidayat', tanggal: '2026-12-18', status: 'Menunggu', votes: 9 },
+        { id: 'n4', judul: 'Penambalan Jalan Berlubang Gang 1', kategori: 'Jalan & Infrastruktur', lokasi: 'Masuk Blok A', keterangan: 'Sudah dicor bersama saat kerja bakti hari Minggu.', estimasi: 600000, pelapor: 'Budi Santoso', tanggal: '2026-12-10', status: 'Selesai', votes: 21 }
+      ],
+      announcements: [
+        { id: 'a1', judul: 'Kerja Bakti Akhir Tahun & Pembersihan Got', tanggal: '2027-01-03', jam: '07.00 WIB', lokasi: 'Titik Kumpul Pos Ronda', isi: 'Diharapkan perwakilan setiap KK membawa alat kebersihan. Konsumsi disediakan kas RT.' },
+        { id: 'a2', judul: 'Batas Akhir Pembayaran Iuran Desember', tanggal: '2026-12-31', jam: '20.00 WIB', lokasi: 'Bendahara (Blok A-02)', isi: 'Iuran lengkap (Kas, Keamanan, Sampah, Sosial) dapat dibayarkan langsung ke Ibu Siti Rahma.' },
+        { id: 'a3', judul: 'Rapat Koordinasi Keamanan & CCTV', tanggal: '2027-01-09', jam: '19.30 WIB', lokasi: 'Balai Warga RW 014', isi: 'Pembahasan jadwal piket ronda Januari dan rencana pemasangan CCTV gerbang.' }
+      ],
+      contacts: [
+        { peran: 'Ketua RT 004', nama: 'Budi Santoso', telp: '0812-3456-7890' },
+        { peran: 'Bendahara RT', nama: 'Siti Rahma', telp: '0813-9876-5432' },
+        { peran: 'Sekretaris & Keamanan', nama: 'Ahmad Hidayat', telp: '0857-1122-3344' },
+        { peran: 'Petugas Sampah', nama: 'Pak Jono', telp: '0896-5544-3322' },
+        { peran: 'Pos Satpam / Darurat', nama: 'Pos Gerbang Utama', telp: '0821-0000-0114' }
+      ],
+      inventory: [
+        { nama: 'Tenda Lipat Kegiatan', jumlah: '2 unit', kondisi: 'Baik' },
+        { nama: 'Kursi Plastik Warga', jumlah: '40 buah', kondisi: 'Baik' },
+        { nama: 'Gerobak Sampah', jumlah: '1 unit', kondisi: 'Perlu las' },
+        { nama: 'Speaker / Pengeras Suara', jumlah: '1 set', kondisi: 'Baik' },
+        { nama: 'Tangga Aluminium Lipat', jumlah: '1 unit', kondisi: 'Baik' }
+      ]
     };
 
     let state = loadState();
@@ -1137,7 +1237,7 @@
 
     function renderOverviewLists() {
       const kasRecent = [...state.kas].sort((a, b) => b.tanggal.localeCompare(a.tanggal)).slice(0, 4);
-      document.getElementById('overviewRecentKas').innerHTML = kasRecent.length ? kasRecent.map(k => `
+      document.getElementById('overviewRecentKas').innerHTML = kasRecent.map(k => `
         <div class="py-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <p class="text-sm font-medium text-slate-900 truncate">${escapeHtml(k.keterangan)}</p>
@@ -1147,9 +1247,9 @@
             ${k.tipe === 'masuk' ? '+' : '-'}${formatRupiah(k.nominal)}
           </span>
         </div>
-      `).join('') : `<p class="text-xs text-slate-400 text-center py-6">Belum ada transaksi kas.</p>`;
+      `).join('');
 
-      document.getElementById('overviewRecentSurat').innerHTML = state.surat.length ? state.surat.slice(0, 3).map(s => `
+      document.getElementById('overviewRecentSurat').innerHTML = state.surat.slice(0, 3).map(s => `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(s.nama)}</span>
@@ -1157,9 +1257,9 @@
           </div>
           <p class="text-xs text-slate-500 mt-1">${escapeHtml(s.jenis)}</p>
         </div>
-      `).join('') : `<p class="text-xs text-slate-400 text-center py-6">Belum ada pengajuan surat.</p>`;
+      `).join('');
 
-      document.getElementById('overviewEvents').innerHTML = state.announcements.length ? state.announcements.slice(0, 3).map(a => `
+      document.getElementById('overviewEvents').innerHTML = state.announcements.slice(0, 3).map(a => `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-semibold text-brand-700">${formatDate(a.tanggal)}</span>
@@ -1167,7 +1267,7 @@
           </div>
           <p class="text-sm font-semibold text-slate-900 mt-1">${escapeHtml(a.judul)}</p>
         </div>
-      `).join('') : `<p class="text-xs text-slate-400 text-center py-6">Belum ada pengumuman.</p>`;
+      `).join('');
     }
 
     function renderOverviewCharts() {
@@ -2620,7 +2720,11 @@
     });
     document.getElementById('btnBackupModal').addEventListener('click', openBackupModal);
     document.getElementById('btnPrintPage').addEventListener('click', () => window.print());
-
+    document.getElementById('btnCloseBanner').addEventListener('click', () => document.getElementById('demoBanner').classList.add('hidden'));
+    document.getElementById('btnResetData').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState(); renderAll(); showToast('Data direset ke simulasi awal', 'info');
+    });
 
     document.getElementById('btnQuickAdd').addEventListener('click', () => {
       openModal('Tambah Data Cepat', `
